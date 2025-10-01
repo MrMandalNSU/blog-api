@@ -1,0 +1,120 @@
+{
+	"info": {
+		"_postman_id": "5a63b309-3754-4fea-94b7-64c9b277cb61",
+		"name": "Strapi Blog API",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "26708340"
+	},
+	"item": [
+		{
+			"name": "Get all blogs",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:1337/api/blogs",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "1337",
+					"path": [
+						"api",
+						"blogs"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Get all blogs with Pagination",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:1337/api/blogs?pagination[page]=1&pagination[pageSize]=2",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "1337",
+					"path": [
+						"api",
+						"blogs"
+					],
+					"query": [
+						{
+							"key": "pagination[page]",
+							"value": "1"
+						},
+						{
+							"key": "pagination[pageSize]",
+							"value": "2"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Get single blog",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:1337/api/blogs/dnkrpreto60cda593jgaisd8",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "1337",
+					"path": [
+						"api",
+						"blogs",
+						"dnkrpreto60cda593jgaisd8"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Create blog",
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "d61466f6bbb8925dd334d8d73a73dc927f4c1882e1349cc6a1d3f9c5f9c7bfcb9f2cde8c3aae1f25da76a54a8753d2f409bb8ec7860a5480d9feea0ffc95f0a2d89b2fd150c9c9e4a80cf6ad333a36a7f1422166880cc9a2ec64a7a23242327660af149af817e871c62e4a78611beb10f3bccd7e6ad52a2c56b27e89de21e5ca",
+							"type": "string"
+						}
+					]
+				},
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n  \"data\": {\r\n    \"title\": \"Hello from Postman\",\r\n    \"slug\": \"hello-from-postman\",\r\n    \"content\": \"This blog is created via Postman\",\r\n    \"author\": \"Sudipta\"\r\n  }\r\n}\r\n",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:1337/api/blogs",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "1337",
+					"path": [
+						"api",
+						"blogs"
+					]
+				}
+			},
+			"response": []
+		}
+	]
+}
